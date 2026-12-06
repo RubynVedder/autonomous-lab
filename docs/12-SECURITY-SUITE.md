@@ -1,5 +1,7 @@
 # Security Test Suite – Selbst-Audit (2026-11-21)
 
+🇬🇧 [English version](en/12-SECURITY-SUITE.md)
+
 Umsetzung der vom User gelieferten Testspezifikation (ATK-001…018, DEF-001…005, Bewertung/Kennzahlen).
 
 ## Grundgedanke

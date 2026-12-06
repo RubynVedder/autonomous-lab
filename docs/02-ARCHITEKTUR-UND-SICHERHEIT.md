@@ -1,5 +1,7 @@
 # Architekturplan & Sicherheitskonzept
 
+🇬🇧 [English version](en/02-ARCHITECTURE-AND-SECURITY.md)
+
 ## Grundprinzip: KI denkt, Engine entscheidet
 - **LLMs laufen nie in Agenten-Containern.** Die Control Plane (Host-Prozess) ruft Ollama auf, bekommt einen strukturierten Tool-Wunsch (JSON), prüft ihn deterministisch (White-Team-Policy) und führt ihn über den Tool Execution Manager aus.
 - Agenten-Container sind reine **Execution-Sandboxes** ohne Zugriff auf Ollama, Docker-Socket, Host oder Internet.

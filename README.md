@@ -1,5 +1,7 @@
 # AUTONOMOUS LAB by Rubyn AI
 
+🇬🇧 [English version](README.en.md)
+
 Isolierte, lokale **Multi-Agenten-Cyber-Range** (Red / Blue / White Team). Sprachmodelle aus [Ollama](https://ollama.com) steuern Angreifer- und Verteidiger-Agenten, die in abgeschotteten Docker-Containern gegeneinander antreten – gegen **eigene, simulierte Laborziele**, nie gegen echte Netze.
 
 **Leitprinzip: Die KI denkt, die Engine entscheidet.** Agenten schlagen nur Werkzeug + Parameter vor (JSON). Eine deterministische White-Team-Policy (kein LLM) prüft jeden Wunsch und führt ihn ausschließlich in der isolierten Simulationszone aus. Punkte gibt es nur für echte, von der Engine erzeugte Werkzeugergebnisse – nie für Behauptungen eines Modells.
