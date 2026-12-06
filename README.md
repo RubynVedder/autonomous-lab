@@ -8,7 +8,7 @@ Isolierte, lokale **Multi-Agenten-Cyber-Range** (Red / Blue / White Team). Sprac
 
 | Bereich | Inhalt |
 |---|---|
-| **Control Plane** | FastAPI (127.0.0.1:8900), einziger Nutzer des Docker-Sockets, React-Oberfläche mit 16 Seiten |
+| **Control Plane** | FastAPI (127.0.0.1:8900), einziger Nutzer des Docker-Sockets, React-Oberfläche mit 17 Seiten |
 | **Sandbox** | Gehärtete Container (cap_drop ALL, read-only, no-new-privileges, Ressourcenlimits), optional **gVisor** und eigenes **AppArmor**-Profil |
 | **Netzwerkzonen** | A: nur GitHub-Allowlist-Proxy · B: kein Netz (Scanner) · C: Simulation, intern, ohne Internet und ohne Host |
 | **Host-Firewall** | nftables-Tabelle `inet autonomous_lab` – Pflicht, sonst startet keine Simulation; Not-Aus (`lockdown`) |
@@ -67,7 +67,7 @@ Siehe `.env.example` (Präfix `AL_`). Wichtig: `AL_OLLAMA_URL`, `AL_API_TOKEN` (
 
 ## Eigene Szenarien
 
-In der Oberfläche unter **Neue Simulation → eigenes Szenario (JSON)**; Prüfung vorab über `POST /api/scenarios/validate`. Vorlagen und Schema: `backend/autonomous_lab/simulation/scenarios.py`.
+In der Oberfläche unter **Live Simulation → „+ Neue Simulation“ → „Eigenes Szenario“** (JSON); Prüfung vorab über `POST /api/scenarios/validate`. Vorlagen und Schema: `backend/autonomous_lab/simulation/scenarios.py`.
 
 ## Aufbau
 
