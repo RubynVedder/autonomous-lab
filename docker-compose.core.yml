@@ -1,0 +1,45 @@
+# Core-Datendienste für AUTONOMOUS LAB. Nur an localhost gebunden.
+name: autonomous-lab-core
+services:
+  al-postgres:
+    image: postgres:16-alpine
+    container_name: al-postgres
+    environment:
+      POSTGRES_DB: autonomous_lab
+      POSTGRES_USER: al
+      POSTGRES_PASSWORD_FILE: /run/secrets/pg_password
+    secrets: [pg_password]
+    ports: ["127.0.0.1:55432:5432"]
+    volumes: ["al-pgdata:/var/lib/postgresql/data"]
+    networks: [al-core]
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U al -d autonomous_lab"]
+      interval: 5s
+      retries: 20
+  al-redis:
+    image: redis:7-alpine
+    container_name: al-redis
+    command: ["redis-server", "--appendonly", "yes", "--bind", "0.0.0.0", "--protected-mode", "no"]
+    ports: ["127.0.0.1:56379:6379"]
+    volumes: ["al-redisdata:/data"]
+    networks: [al-core]
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    user: "999:999"
+    cap_drop: [ALL]
+    read_only: true
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 20
+secrets:
+  pg_password:
+    file: ./secrets/pg_password
+volumes:
+  al-pgdata:
+  al-redisdata:
+networks:
+  al-core:
+    name: al-core

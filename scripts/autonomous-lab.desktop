@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=AUTONOMOUS LAB by Rubyn AI
+Comment=Cyber-Range Control Plane starten und öffnen
+Exec=@LAB_DIR@/scripts/launch.sh
+Icon=@LAB_DIR@/assets/autonomous-lab.svg
+Terminal=true
+Categories=Development;
+Actions=stop;
+
+[Desktop Action stop]
+Name=Stoppen
+Exec=@LAB_DIR@/scripts/stop.sh

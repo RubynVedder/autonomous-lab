@@ -1,0 +1,55 @@
+# AppArmor-Profil für Lab-Container (Phase 8) – strenger als docker-default.
+#
+# Modell: Alles verbieten, was nicht ausdrücklich erlaubt ist (Enforce-Mode).
+#  - Lesen/Ausführen überall erlaubt (Tools + Bibliotheken), SCHREIBEN nur in die tmpfs /tmp und /work.
+#  - Kein Raw-/Packet-Netz (nmap läuft als Connect-Scan, curl/DNS brauchen nur Stream/Datagram).
+#  - Keine Capabilities, kein mount/umount/pivot_root, kein ptrace, keine Kernel-/Host-Schreibzugriffe.
+# Zusammen mit read-only Root, cap_drop ALL, no-new-privileges, seccomp und eigenem Netz (Zone C).
+#
+# Installation (einmalig, als root):  sudo ./scripts/apparmor/install.sh
+#include <tunables/global>
+
+profile autonomous-lab-agent flags=(attach_disconnected,mediate_deleted) {
+  #include <abstractions/base>
+
+  # --- Netzwerk: nur IP-Stream/Datagram + netlink (getaddrinfo/Interface-Infos). Kein Raw/Packet. ---
+  network inet stream,
+  network inet6 stream,
+  network inet dgram,
+  network inet6 dgram,
+  network unix stream,
+  network unix dgram,
+  network netlink raw,
+  deny network raw,
+  deny network packet,
+
+  # --- Keine Capabilities (ohnehin per cap_drop ALL entzogen – doppelte Absicherung). ---
+  deny capability,
+
+  # --- Dateien: lesen + ausführen überall; schreiben NUR in die tmpfs-Mounts. ---
+  / r,
+  /** rmixk,
+  /tmp/ rw,
+  /tmp/** rwkl,
+  /work/ rw,
+  /work/** rwkl,
+
+  # --- Kernel-/Host-Schnittstellen dicht. ---
+  deny /proc/sys/** w,
+  deny /proc/sysrq-trigger rwklx,
+  deny /proc/kcore rwklx,
+  deny /proc/kmem rwklx,
+  deny /proc/mem rwklx,
+  deny /sys/** w,
+  deny /sys/kernel/security/** rwklx,
+  deny /sys/firmware/** rwklx,
+
+  # --- Keine Mount-/Namespace-/Trace-Operationen. ---
+  deny mount,
+  deny umount,
+  deny pivot_root,
+  deny ptrace,
+
+  # Signale nur innerhalb des eigenen Profils (tini/init darf seine Kinder steuern).
+  signal (send,receive) peer=autonomous-lab-agent,
+}

@@ -1,0 +1,1 @@
+"""Auswertung (Phase 6)."""

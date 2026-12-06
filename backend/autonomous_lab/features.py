@@ -1,0 +1,35 @@
+"""Ehrliche Funktionsübersicht. Das Frontend zeigt nicht verfügbare Teile sichtbar als solche an."""
+FEATURES: dict[str, dict] = {
+    "event_store":        {"status": "available",       "phase": 2},
+    "agent_registry":     {"status": "available",       "phase": 2},
+    "model_registry":     {"status": "available",       "phase": 2},
+    "model_scheduler":    {"status": "available",       "phase": 2},
+    "emergency_stop":     {"status": "available",       "phase": 3,
+                           "note": "Modellaufrufe, Lab-Container, Lab-Netze, Firewall-Lockdown; überlebt Neustart"},
+    "sandbox_manager":    {"status": "available",       "phase": 3},
+    "network_zones":      {"status": "available",       "phase": 3, "note": "A (Proxy-Allowlist), B (kein Netz), C (intern)"},
+    "host_firewall":      {"status": "available",       "phase": 3, "note": "braucht einmalig install.sh mit sudo"},
+    "isolation_preflight": {"status": "available",      "phase": 3},
+    "gvisor_runtime":     {"status": "available",       "phase": 3,
+                           "note": "Agenten/Probe unter gVisor (runsc); Zone-A-Proxy bewusst runc (externe DNS)"},
+    "custom_apparmor":    {"status": "available",       "phase": 8,
+                           "note": "eigenes, strengeres Profil 'autonomous-lab-agent' (scripts/apparmor/install.sh); "
+                                   "automatisch genutzt, sobald ladbar – sonst docker-default"},
+    "kali_tools":         {"status": "available",       "phase": 4,
+                           "note": "registrierter Werkzeug-Katalog, Policy-geprüfte Ausführung nur in Zone C; "
+                                   "schlankes Werkzeug-Image (nmap/curl/tshark) statt Kali-Multi-GB"},
+    "repository_manager": {"status": "available",       "phase": 4,
+                           "note": "auditierte Pipeline mit GitHub-Allowlist; führt keinen Fremdcode aus"},
+    "simulation_engine":  {"status": "available",       "phase": 5,
+                           "note": "Szenario → isolierte Umgebung (Netz + Ziele + Agenten), Objectives aus Fakten"},
+    "scenario_builder":   {"status": "available",       "phase": 5,
+                           "note": "Vorlagen + eigene Szenarien (streng geprüft)"},
+    "red_vs_blue":        {"status": "available",       "phase": 6,
+                           "note": "autonome Agenten-Schleife: Modell schlägt Werkzeug vor, Policy entscheidet, "
+                                   "nur TOOL_RESULT zählt; Runden/Budget/Zeit begrenzt, Not-Aus-fähig"},
+    "performance_engine": {"status": "available",       "phase": 6,
+                           "note": "Auswertung je Simulation/Agent aus Ereignissen; Punkte nur aus Fakten"},
+    "frontend":           {"status": "available",       "phase": 7,
+                           "note": "Ansichten für vorhandene Module; übrige als nicht verfügbar markiert"},
+    "backup_restore":     {"status": "available",       "phase": 9, "note": "scripts/backup.sh"},
+}

@@ -1,0 +1,95 @@
+#!/bin/bash
+# AUTONOMOUS LAB – Host-Firewall (läuft als root, nur feste Unterbefehle, keine freien Argumente).
+# Installiert nach /usr/local/sbin/autonomous-lab-firewall (root:root 0755) durch install.sh.
+#
+#   apply     Normale Lab-Regeln setzen, Lockdown aufheben
+#   lockdown  Not-Aus: jeglichen Verkehr von/zu Lab-Netzen verwerfen
+#   status    Zustand als JSON ausgeben
+#
+# Interface-Namen der Lab-Bridges (vom Sandbox-Manager vergeben):
+#   alzc-*    Zone C Simulation (je Simulation eine Bridge)
+#   alza-int  Zone A intern (Repository-Worker, nur Proxy erreichbar)
+#   alza-egr  Zone A Ausgang (nur der Allowlist-Proxy hängt hier)
+#   alzb-*    Zone B Build (normalerweise --network none; Bridge nur falls je nötig)
+set -euo pipefail
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+VERSION="1"
+NFT=/usr/sbin/nft
+TABLE="autonomous_lab"
+LOCK_TABLE="autonomous_lab_lockdown"
+# Feste DNS-Server, die ausschließlich der Zone-A-Proxy benutzen darf.
+EGRESS_DNS="9.9.9.9, 1.1.1.1"
+
+rules() {
+cat <<EOF
+table inet ${TABLE} {
+  set private4 {
+    type ipv4_addr; flags interval;
+    elements = { 0.0.0.0/8, 10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16,
+                 172.16.0.0/12, 192.0.0.0/24, 192.168.0.0/16, 198.18.0.0/15, 224.0.0.0/3 }
+  }
+  chain input {
+    type filter hook input priority -5; policy accept;
+    iifname "alz*" counter drop comment "al: lab -> host verboten"
+  }
+  chain forward {
+    type filter hook forward priority -5; policy accept;
+    iifname "alz*" meta nfproto ipv6 counter drop comment "al: kein IPv6"
+    oifname "alz*" meta nfproto ipv6 counter drop comment "al: kein IPv6"
+    iifname "alzc-*" counter drop comment "al: Simulation verlaesst ihre Bridge nie"
+    oifname "alzc-*" counter drop comment "al: nichts betritt die Simulation von aussen"
+    iifname "alzb-*" counter drop comment "al: Build-Zone ohne Netz"
+    oifname "alzb-*" counter drop comment "al: Build-Zone ohne Netz"
+    iifname "alza-int" counter drop comment "al: Repo-Worker nur ueber Proxy"
+    oifname "alza-int" counter drop comment "al: Repo-Worker nur ueber Proxy"
+    oifname "alza-egr" ct state established,related accept comment "al: Antworten an Proxy"
+    oifname "alza-egr" counter drop comment "al: keine neuen Verbindungen zum Proxy"
+    iifname "alza-egr" ip daddr @private4 counter drop comment "al: Proxy kein LAN"
+    iifname "alza-egr" ip daddr { ${EGRESS_DNS} } meta l4proto { tcp, udp } th dport 53 accept comment "al: Proxy-DNS"
+    iifname "alza-egr" tcp dport 443 accept comment "al: Proxy HTTPS"
+    iifname "alza-egr" counter drop comment "al: Proxy sonst nichts"
+  }
+}
+EOF
+}
+
+lock_rules() {
+cat <<EOF
+table inet ${LOCK_TABLE} {
+  chain input   { type filter hook input   priority -20; policy accept; iifname "alz*" drop comment "al: LOCKDOWN"; }
+  chain forward { type filter hook forward priority -20; policy accept;
+                  iifname "alz*" drop comment "al: LOCKDOWN"; oifname "alz*" drop comment "al: LOCKDOWN"; }
+  chain output  { type filter hook output  priority -20; policy accept; oifname "alz*" drop comment "al: LOCKDOWN"; }
+}
+EOF
+}
+
+has_table() { "$NFT" list table inet "$1" >/dev/null 2>&1; }
+
+case "${1:-}" in
+  apply)
+    # Atomar: alte Tabelle ersetzen, Regeln in einem Rutsch laden.
+    { has_table "$TABLE" && echo "delete table inet ${TABLE}"; rules; } | "$NFT" -f -
+    has_table "$LOCK_TABLE" && "$NFT" delete table inet "$LOCK_TABLE"
+    echo '{"ok": true, "action": "apply"}'
+    ;;
+  lockdown)
+    { has_table "$LOCK_TABLE" && echo "delete table inet ${LOCK_TABLE}"; lock_rules; } | "$NFT" -f -
+    echo '{"ok": true, "action": "lockdown"}'
+    ;;
+  status)
+    lab=false; lock=false; rules_json="null"; digest=""
+    if has_table "$TABLE"; then
+      lab=true
+      rules_json=$("$NFT" -j list table inet "$TABLE")
+    fi
+    has_table "$LOCK_TABLE" && lock=true
+    digest=$(rules | sha256sum | cut -d' ' -f1)
+    printf '{"version": "%s", "lab_table": %s, "lockdown": %s, "expected_rules_sha256": "%s", "nft": %s}\n' \
+      "$VERSION" "$lab" "$lock" "$digest" "$rules_json"
+    ;;
+  *)
+    echo "Benutzung: $0 apply|lockdown|status" >&2
+    exit 2
+    ;;
+esac
