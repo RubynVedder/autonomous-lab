@@ -2,6 +2,10 @@
 
 🇩🇪 [Deutsche Fassung](README.md)
 
+[![AUTONOMOUS LAB – watch the demo video](https://img.youtube.com/vi/HhilymyZQNM/hqdefault.jpg)](https://youtu.be/HhilymyZQNM)
+
+**All features in just over 2 minutes:** sandbox, registries, safety preflight, a real autonomous red-vs-blue run (red 25/25, blue 10/10), event timeline, self-audit – https://youtu.be/HhilymyZQNM
+
 Isolated, local **multi-agent cyber range** (Red / Blue / White Team). Language models from [Ollama](https://ollama.com) drive attacker and defender agents that compete inside sealed-off Docker containers – against **their own simulated lab targets**, never against real networks.
 
 **Guiding principle: the AI thinks, the engine decides.** Agents only propose a tool and its parameters (JSON). A deterministic White Team policy (no LLM) checks every request and executes it exclusively inside the isolated simulation zone. Points are awarded only for real tool results produced by the engine – never for a model's claims.
