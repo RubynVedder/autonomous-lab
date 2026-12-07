@@ -96,3 +96,7 @@ Use only on your own machine and against the bundled simulation targets. Isolati
 ## License
 
 MIT, see [LICENSE](LICENSE).
+
+---
+
+Ideas, concepts and implementations in collaboration with Richel Vedder.

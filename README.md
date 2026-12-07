@@ -94,3 +94,7 @@ Nur auf einem eigenen Rechner und gegen die mitgelieferten Simulationsziele verw
 ## Lizenz
 
 MIT, siehe [LICENSE](LICENSE).
+
+---
+
+Ideen, Konzeptionen und Umsetzungen in Zusammenarbeit mit Richel Vedder.
