@@ -2,9 +2,9 @@
 
 🇬🇧 [English version](README.en.md)
 
-[![AUTONOMOUS LAB – Demo-Video ansehen](https://img.youtube.com/vi/HhilymyZQNM/hqdefault.jpg)](https://youtu.be/HhilymyZQNM)
+[![AUTONOMOUS LAB – Demo-Video ansehen](https://img.youtube.com/vi/GXVtxluSuqI/hqdefault.jpg)](https://youtu.be/GXVtxluSuqI)
 
-**Alle Funktionen in gut 2 Minuten:** Sandbox, Registries, Sicherheits-Preflight, echter autonomer Red-vs.-Blue-Lauf (Red 25/25, Blue 10/10), Event Timeline, Selbst-Audit – https://youtu.be/HhilymyZQNM
+**Alle Funktionen in gut 2 Minuten:** Sandbox, Registries, Sicherheits-Preflight, echter autonomer Red-vs.-Blue-Lauf (Red 25/25, Blue 10/10), Event Timeline, Selbst-Audit – https://youtu.be/GXVtxluSuqI
 
 Isolierte, lokale **Multi-Agenten-Cyber-Range** (Red / Blue / White Team). Sprachmodelle aus [Ollama](https://ollama.com) steuern Angreifer- und Verteidiger-Agenten, die in abgeschotteten Docker-Containern gegeneinander antreten – gegen **eigene, simulierte Laborziele**, nie gegen echte Netze.
 
