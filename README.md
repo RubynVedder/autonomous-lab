@@ -2,7 +2,7 @@
 
 🇬🇧 [English version](README.en.md)
 
-[![AUTONOMOUS LAB – Demo-Video ansehen](https://img.youtube.com/vi/GXVtxluSuqI/hqdefault.jpg)](https://youtu.be/GXVtxluSuqI)
+[![AUTONOMOUS LAB – Video ansehen](https://img.youtube.com/vi/GXVtxluSuqI/hqdefault.jpg)](https://youtu.be/GXVtxluSuqI)
 
 **Alle Funktionen in gut 2 Minuten:** Sandbox, Registries, Sicherheits-Preflight, echter autonomer Red-vs.-Blue-Lauf (Red 25/25, Blue 10/10), Event Timeline, Selbst-Audit – https://youtu.be/GXVtxluSuqI
 

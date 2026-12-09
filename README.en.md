@@ -2,7 +2,7 @@
 
 🇩🇪 [Deutsche Fassung](README.md)
 
-[![AUTONOMOUS LAB – watch the demo video](https://img.youtube.com/vi/GXVtxluSuqI/hqdefault.jpg)](https://youtu.be/GXVtxluSuqI)
+[![AUTONOMOUS LAB – watch the video](https://img.youtube.com/vi/GXVtxluSuqI/hqdefault.jpg)](https://youtu.be/GXVtxluSuqI)
 
 **All features in just over 2 minutes:** sandbox, registries, safety preflight, a real autonomous red-vs-blue run (red 25/25, blue 10/10), event timeline, self-audit – https://youtu.be/GXVtxluSuqI
 
