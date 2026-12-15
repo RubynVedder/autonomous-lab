@@ -10,6 +10,10 @@ Isolierte, lokale **Multi-Agenten-Cyber-Range** (Red / Blue / White Team). Sprac
 
 **Leitprinzip: Die KI denkt, die Engine entscheidet.** Agenten schlagen nur Werkzeug + Parameter vor (JSON). Eine deterministische White-Team-Policy (kein LLM) prüft jeden Wunsch und führt ihn ausschließlich in der isolierten Simulationszone aus. Punkte gibt es nur für echte, von der Engine erzeugte Werkzeugergebnisse – nie für Behauptungen eines Modells.
 
+## 📦 Download
+
+**[Release v1.0.0](https://github.com/RubynVedder/autonomous-lab/releases/tag/v1.0.0)** – Quellcode als ZIP, Installation siehe unten.
+
 ## Funktionen
 
 | Bereich | Inhalt |

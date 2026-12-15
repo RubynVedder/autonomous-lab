@@ -10,6 +10,10 @@ Isolated, local **multi-agent cyber range** (Red / Blue / White Team). Language 
 
 **Guiding principle: the AI thinks, the engine decides.** Agents only propose a tool and its parameters (JSON). A deterministic White Team policy (no LLM) checks every request and executes it exclusively inside the isolated simulation zone. Points are awarded only for real tool results produced by the engine – never for a model's claims.
 
+## 📦 Download
+
+**[Release v1.0.0](https://github.com/RubynVedder/autonomous-lab/releases/tag/v1.0.0)** – source code as ZIP, installation see below.
+
 ## Features
 
 | Area | Content |
