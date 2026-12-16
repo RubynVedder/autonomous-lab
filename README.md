@@ -87,7 +87,7 @@ frontend/                 React/Vite-Oberfläche
 images/                   Dockerfiles: agent-base, agent-tools, repo-proxy
 security/apparmor/        AppArmor-Profil
 scripts/                  setup, start/stop, test, backup, firewall/gvisor/apparmor-Installer
-tests/                    pytest (Unit + Integration)
+tests/                    pytest (Unit + Integration) – `scripts/test.sh --unit` in Sekunden; die volle Suite startet echte Container und braucht mehrere Minuten
 docs/                     Architektur, Sicherheitskonzept, Entscheidungen, Phasen 1–8
 ```
 
